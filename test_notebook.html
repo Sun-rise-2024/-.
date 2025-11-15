@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>记事本测试</title>
+    <link rel="stylesheet" href="galgame_style.css">
+</head>
+<body>
+    <div class="notebook-section">
+        <div class="notebook-header">
+            <h2>记事本</h2>
+            <button class="notebook-toggle" onclick="toggleNotebook()">显示/隐藏</button>
+        </div>
+        <div class="notebook-content" id="notebook-content">
+            <div class="notebook-page">
+                <h3>记事本</h3>
+                <div id="notebook-sentences">
+                    <!-- 记事本选项将通过JavaScript动态生成 -->
+                </div>
+            </div>
+            <div class="notebook-note">
+                <p>"上面有5句话"</p>
+                <p>"这是引导向终焉的王牌"凉介说到</p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // 模拟游戏数据
+        const notebookOptions = [
+            { text: "（咳…咳…)", correct: true },
+            { text: "【我是一个现实世界里的虚构存在。】", correct: true },
+            { text: "【2。】", correct: true },
+            { text: "【这里是虚构和现实的临界点，是这个世界里，你们和我之间的距离最近的地方。】", correct: true },
+            { text: "【故事的结局】", correct: true }
+        ];
+
+        const usedOptions = [];
+        let currentSequenceIndex = 0;
+
+        function updateNotebookDisplay() {
+            const notebookSentences = document.getElementById('notebook-sentences');
+            if (!notebookSentences) {
+                console.error('找不到notebook-sentences元素');
+                return;
+            }
+
+            console.log('开始更新记事本显示');
+
+            let content = '';
+            const availableOptions = notebookOptions.filter((option, index) => 
+                !usedOptions.includes(index)
+            );
+            
+            console.log('可用选项:', availableOptions.length);
+            
+            for (let i = 0; i < availableOptions.length; i++) {
+                const originalIndex = notebookOptions.findIndex(opt => opt.text === availableOptions[i].text);
+                content += `<div class="sentence-option" data-index="${originalIndex}">
+                    <span class="sentence-number">${i + 1}.</span>${availableOptions[i].text}
+                </div>`;
+            }
+            
+            if (availableOptions.length === 0) {
+                content = '<div class="no-options">所有选项已选择完毕</div>';
+            }
+            
+            notebookSentences.innerHTML = content;
+            console.log('记事本内容已更新:', content);
+            
+            // 添加点击事件
+            const options = document.querySelectorAll('.sentence-option');
+            console.log('找到选项数量:', options.length);
+            options.forEach(option => {
+                option.addEventListener('click', (e) => {
+                    const index = parseInt(e.currentTarget.dataset.index);
+                    console.log('点击了选项:', index);
+                    handleNotebookSelection(index);
+                });
+            });
+        }
+
+        function handleNotebookSelection(selectedIndex) {
+            console.log('处理选择:', selectedIndex);
+            usedOptions.push(selectedIndex);
+            currentSequenceIndex++;
+            updateNotebookDisplay();
+        }
+
+        function toggleNotebook() {
+            const content = document.getElementById('notebook-content');
+            content.classList.toggle('hidden');
+        }
+
+        // 页面加载完成后初始化
+        document.addEventListener('DOMContentLoaded', function() {
+            console.log('页面加载完成，开始初始化记事本');
+            updateNotebookDisplay();
+        });
+    </script>
+</body>
+</html>

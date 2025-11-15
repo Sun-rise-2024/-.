@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>像素头像测试</title>
+    <style>
+        body {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            margin: 0;
+            padding: 20px;
+            font-family: 'Microsoft YaHei', sans-serif;
+            min-height: 100vh;
+        }
+        
+        .test-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 15px;
+            padding: 30px;
+            backdrop-filter: blur(10px);
+            box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.37);
+        }
+        
+        .test-title {
+            text-align: center;
+            color: white;
+            font-size: 28px;
+            margin-bottom: 30px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+        }
+        
+        .avatar-test {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 30px;
+            margin-bottom: 30px;
+        }
+        
+        .avatar-container {
+            background: rgba(255, 255, 255, 0.2);
+            border-radius: 15px;
+            padding: 20px;
+            text-align: center;
+            backdrop-filter: blur(5px);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+        }
+        
+        .character-avatar {
+            width: 80px;
+            height: 80px;
+            margin: 0 auto 15px;
+            border-radius: 50%;
+            background: #333;
+            border: 3px solid rgba(255,255,255,0.3);
+            position: relative;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+        }
+        
+        .character-avatar::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            border-radius: 50%;
+        }
+        
+        /* 凉介头像 - 蓝紫色主题 */
+        .character-avatar.ryosuke::before {
+            width: 60px;
+            height: 70px;
+            background: 
+                /* 头发后部 */
+                radial-gradient(ellipse at 50% 15%, #2d3748 25px 20px, transparent 26px),
+                /* 头发侧部 */
+                radial-gradient(ellipse at 25% 20%, #2d3748 12px 18px, transparent 13px),
+                radial-gradient(ellipse at 75% 20%, #2d3748 12px 18px, transparent 13px),
+                /* 脸部轮廓 */
+                radial-gradient(ellipse at 50% 55%, #f4c2a0 20px 25px, transparent 21px),
+                /* 额头 */
+                radial-gradient(ellipse at 50% 35%, #f4c2a0 18px 12px, transparent 19px),
+                /* 左眼白 */
+                radial-gradient(ellipse at 42% 45%, #fff 6px 4px, transparent 7px),
+                /* 右眼白 */
+                radial-gradient(ellipse at 58% 45%, #fff 6px 4px, transparent 7px),
+                /* 左眼珠 */
+                radial-gradient(circle at 42% 45%, #2d3748 2.5px, transparent 3px),
+                /* 右眼珠 */
+                radial-gradient(circle at 58% 45%, #2d3748 2.5px, transparent 3px),
+                /* 眼睛高光 */
+                radial-gradient(circle at 41% 44%, #fff 1px, transparent 1.5px),
+                radial-gradient(circle at 57% 44%, #fff 1px, transparent 1.5px),
+                /* 眉毛 */
+                linear-gradient(135deg, transparent 45%, #2d3748 45% 55%, transparent 55%),
+                linear-gradient(225deg, transparent 45%, #2d3748 45% 55%, transparent 55%),
+                /* 鼻子 */
+                radial-gradient(ellipse at 50% 52%, #e8b896 1px 2px, transparent 2px),
+                /* 嘴巴 */
+                radial-gradient(ellipse at 50% 62%, #d2691e 3px 1.5px, transparent 3.5px),
+                /* 耳朵 */
+                radial-gradient(ellipse at 15% 50%, #f4c2a0 3px 4px, transparent 4px),
+                radial-gradient(ellipse at 85% 50%, #f4c2a0 3px 4px, transparent 4px),
+                /* 衣领 */
+                radial-gradient(ellipse at 50% 85%, #4a5568 15px 8px, transparent 16px),
+                /* 头发前部 */
+                radial-gradient(ellipse at 50% 28%, #2d3748 16px 8px, transparent 17px);
+        }
+        
+        /* 春人头像 - 粉色主题 */
+        .character-avatar.haruto::before {
+            width: 60px;
+            height: 70px;
+            background: 
+                /* 头发后部 */
+                radial-gradient(ellipse at 50% 15%, #8b2635 25px 20px, transparent 26px),
+                /* 头发侧部 */
+                radial-gradient(ellipse at 25% 20%, #8b2635 12px 18px, transparent 13px),
+                radial-gradient(ellipse at 75% 20%, #8b2635 12px 18px, transparent 13px),
+                /* 脸部轮廓 */
+                radial-gradient(ellipse at 50% 55%, #f8d7da 20px 25px, transparent 21px),
+                /* 额头 */
+                radial-gradient(ellipse at 50% 35%, #f8d7da 18px 12px, transparent 19px),
+                /* 左眼白 - 惊讶状 */
+                radial-gradient(ellipse at 42% 42%, #fff 7px 5px, transparent 8px),
+                /* 右眼白 - 惊讶状 */
+                radial-gradient(ellipse at 58% 42%, #fff 7px 5px, transparent 8px),
+                /* 左眼珠 */
+                radial-gradient(circle at 42% 42%, #1a1a1a 3px, transparent 3.5px),
+                /* 右眼珠 */
+                radial-gradient(circle at 58% 42%, #1a1a1a 3px, transparent 3.5px),
+                /* 眼睛高光 */
+                radial-gradient(circle at 41% 41%, #fff 1.5px, transparent 2px),
+                radial-gradient(circle at 57% 41%, #fff 1.5px, transparent 2px),
+                /* 惊讶的眉毛 */
+                linear-gradient(135deg, transparent 35%, #8b2635 35% 45%, transparent 45%),
+                linear-gradient(225deg, transparent 35%, #8b2635 35% 45%, transparent 45%),
+                /* 鼻子 */
+                radial-gradient(ellipse at 50% 50%, #e8b896 1px 2px, transparent 2px),
+                /* 大张的嘴巴 */
+                radial-gradient(ellipse at 50% 65%, #4a148c 4px 3px, transparent 4.5px),
+                /* 耳朵 */
+                radial-gradient(ellipse at 15% 50%, #f8d7da 3px 4px, transparent 4px),
+                radial-gradient(ellipse at 85% 50%, #f8d7da 3px 4px, transparent 4px),
+                /* 衣领 */
+                radial-gradient(ellipse at 50% 85%, #e91e63 15px 8px, transparent 16px),
+                /* 头发前部 */
+                radial-gradient(ellipse at 50% 28%, #8b2635 16px 8px, transparent 17px);
+        }
+        
+        /* 悠马头像 - 青色主题 */
+        .character-avatar.yuma::before {
+            width: 60px;
+            height: 70px;
+            background: 
+                /* 头发后部 */
+                radial-gradient(ellipse at 50% 15%, #1e40af 25px 20px, transparent 26px),
+                /* 头发侧部 */
+                radial-gradient(ellipse at 25% 20%, #1e40af 12px 18px, transparent 13px),
+                radial-gradient(ellipse at 75% 20%, #1e40af 12px 18px, transparent 13px),
+                /* 脸部轮廓 */
+                radial-gradient(ellipse at 50% 55%, #fef3c7 20px 25px, transparent 21px),
+                /* 额头 */
+                radial-gradient(ellipse at 50% 35%, #fef3c7 18px 12px, transparent 19px),
+                /* 左眼白 */
+                radial-gradient(ellipse at 42% 45%, #fff 5px 3px, transparent 6px),
+                /* 右眼白 */
+                radial-gradient(ellipse at 58% 45%, #fff 5px 3px, transparent 6px),
+                /* 左眼珠 */
+                radial-gradient(circle at 42% 45%, #1e40af 2px, transparent 2.5px),
+                /* 右眼珠 */
+                radial-gradient(circle at 58% 45%, #1e40af 2px, transparent 2.5px),
+                /* 眼睛高光 */
+                radial-gradient(circle at 41% 44%, #fff 1px, transparent 1.5px),
+                radial-gradient(circle at 57% 44%, #fff 1px, transparent 1.5px),
+                /* 微笑的眉毛 */
+                linear-gradient(135deg, transparent 50%, #1e40af 50% 60%, transparent 60%),
+                linear-gradient(225deg, transparent 50%, #1e40af 50% 60%, transparent 60%),
+                /* 鼻子 */
+                radial-gradient(ellipse at 50% 52%, #e8b896 1px 2px, transparent 2px),
+                /* 微笑的嘴巴 */
+                radial-gradient(ellipse at 50% 62%, #dc2626 3px 2px, transparent 3.5px),
+                /* 耳朵 */
+                radial-gradient(ellipse at 15% 50%, #fef3c7 3px 4px, transparent 4px),
+                radial-gradient(ellipse at 85% 50%, #fef3c7 3px 4px, transparent 4px),
+                /* 衣领 */
+                radial-gradient(ellipse at 50% 85%, #06b6d4 15px 8px, transparent 16px),
+                /* 头发前部 */
+                radial-gradient(ellipse at 50% 28%, #1e40af 16px 8px, transparent 17px);
+        }
+        
+        .character-name {
+            color: white;
+            font-size: 18px;
+            font-weight: bold;
+            margin-bottom: 10px;
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.5);
+        }
+        
+        .character-desc {
+            color: rgba(255,255,255,0.8);
+            font-size: 14px;
+            line-height: 1.4;
+        }
+        
+        .switch-test {
+            margin-top: 30px;
+            text-align: center;
+        }
+        
+        .switch-button {
+            background: linear-gradient(45deg, #667eea, #764ba2);
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            border-radius: 25px;
+            cursor: pointer;
+            font-size: 16px;
+            margin: 0 10px;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+        }
+        
+        .switch-button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(0,0,0,0.3);
+        }
+        
+        .demo-display {
+            margin-top: 20px;
+            padding: 20px;
+            background: rgba(255,255,255,0.1);
+            border-radius: 10px;
+            text-align: center;
+        }
+        
+        .demo-avatar {
+            margin: 0 auto 15px;
+        }
+    </style>
+</head>
+<body>
+    <div class="test-container">
+        <h1 class="test-title">🎮 精美像素角色头像展示</h1>
+        
+        <div class="avatar-test">
+            <div class="avatar-container">
+                <div class="character-avatar ryosuke"></div>
+                <div class="character-name">凉介</div>
+                <div class="character-desc">温和的蓝紫色调<br>眼神深邃而温柔</div>
+            </div>
+            
+            <div class="avatar-container">
+                <div class="character-avatar haruto"></div>
+                <div class="character-name">春人</div>
+                <div class="character-desc">活泼的粉色主题<br>表情惊讶而可爱</div>
+            </div>
+            
+            <div class="avatar-container">
+                <div class="character-avatar yuma"></div>
+                <div class="character-name">悠马</div>
+                <div class="character-desc">开朗的青色风格<br>笑容阳光灿烂</div>
+            </div>
+        </div>
+        
+        <div class="switch-test">
+            <button class="switch-button" onclick="showAvatar('ryosuke')">显示凉介</button>
+            <button class="switch-button" onclick="showAvatar('haruto')">显示春人</button>
+            <button class="switch-button" onclick="showAvatar('yuma')">显示悠马</button>
+            <button class="switch-button" onclick="clearAvatar()">清除头像</button>
+            
+            <div class="demo-display">
+                <div class="character-avatar demo-avatar" id="demoAvatar"></div>
+                <div class="character-name" id="demoName">点击按钮测试头像切换</div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function showAvatar(character) {
+            const avatar = document.getElementById('demoAvatar');
+            const name = document.getElementById('demoName');
+            
+            // 清除所有类
+            avatar.className = 'character-avatar demo-avatar';
+            
+            switch(character) {
+                case 'ryosuke':
+                    avatar.classList.add('ryosuke');
+                    name.textContent = '凉介 - 温和的蓝紫色调';
+                    break;
+                case 'haruto':
+                    avatar.classList.add('haruto');
+                    name.textContent = '春人 - 活泼的粉色主题';
+                    break;
+                case 'yuma':
+                    avatar.classList.add('yuma');
+                    name.textContent = '悠马 - 开朗的青色风格';
+                    break;
+            }
+        }
+        
+        function clearAvatar() {
+            const avatar = document.getElementById('demoAvatar');
+            const name = document.getElementById('demoName');
+            
+            avatar.className = 'character-avatar demo-avatar';
+            name.textContent = '头像已清除';
+        }
+    </script>
+</body>
+</html>

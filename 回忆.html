@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>最终章 - A Present For You</title>
+    <link rel="stylesheet" href="galgame_style.css">
+</head>
+<body>
+    <!-- 音乐播放器 -->
+    <div class="music-player">
+        <button id="musicToggle" onclick="toggleMusic()">🎵</button>
+        <div class="music-info">
+            <div class="music-title">Eutopia</div>
+            <div>Yoohsic Roomz</div>
+        </div>
+        <!-- 音频播放器 -->
+        <audio id="eutopiaAudio" preload="auto" loop>
+            <source src="assets/eutopia.mp3" type="audio/mpeg">
+            <source src="assets/eutopia.ogg" type="audio/ogg">
+            <source src="assets/eutopia.wav" type="audio/wav">
+        </audio>
+    </div>
+
+    <div class="game-container">
+        <!-- 顶部记事本区域 -->
+        <div class="notebook-section">
+            <div class="notebook-header">
+                <h2>记事本</h2>
+                <button class="notebook-toggle" onclick="toggleNotebook()">显示/隐藏</button>
+            </div>
+            <div class="notebook-content" id="notebook-content">
+                <div class="notebook-page">
+                    <h3>记事本</h3>
+                    <div id="notebook-sentences">
+                        <!-- 记事本选项将通过JavaScript动态生成 -->
+                    </div>
+                </div>
+                <div class="notebook-note">
+                    <p>"上面有5句话"</p>
+                    <p>"这是引导向终焉的王牌"凉介说到</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- 对话区域 -->
+        <div class="dialogue-container">
+            <div class="character-display">
+                <div class="character-avatar ryosuke" id="characterAvatar"></div>
+                <div class="character-info">
+                    <div class="character-name" id="characterName">凉介</div>
+                    <div class="character-expression" id="characterExpression">
+                        (>_<)
+                    </div>
+                </div>
+                <button class="auto-play-toggle" id="autoPlayToggle" onclick="toggleAutoPlay()">自动播放</button>
+            </div>
+            <div class="dialogue-text" id="dialogueText">
+                啊——哦——呃——
+            </div>
+            <div class="dialogue-actions" id="dialogueActions">
+                <div class="action-text">听到的话请回答——</div>
+                <button class="next-button" onclick="game.nextDialogue()">下一步</button>
+            </div>
+        </div>
+
+        <!-- 选择区域 -->
+        <div class="choice-container" id="choiceContainer" style="display: none;">
+            <div class="choice-question" id="choiceQuestion"></div>
+            <div class="choice-buttons" id="choiceButtons"></div>
+        </div>
+
+        <!-- 重新开始按钮 -->
+        <div class="restart-section">
+            <button class="restart-button" onclick="game.restartGame()">重新开始</button>
+        </div>
+    </div>
+
+    <script src="galgame_script.js"></script>
+</body>
+</html>

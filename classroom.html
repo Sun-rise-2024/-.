@@ -1,0 +1,440 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>教室 - 世界上最近的地方</title>
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+        .classroom-container {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 2rem;
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            margin-top: 2rem;
+        }
+        
+        .classroom-title {
+            text-align: center;
+            color: #333;
+            font-size: 2.5rem;
+            margin-bottom: 2rem;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
+        }
+        
+        .items-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+            margin: 2rem 0;
+        }
+        
+        .item {
+            background: #f8f9fa;
+            border: 2px solid #e9ecef;
+            border-radius: 8px;
+            padding: 1rem;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            position: relative;
+            min-height: 80px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+        }
+        
+        .item:hover {
+            background: #e9ecef;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+        }
+        
+        .item-text {
+            font-size: 1.1rem;
+            font-weight: bold;
+            color: #333;
+            margin-bottom: 10px;
+        }
+        
+        .spider-web {
+            width: 60px;
+            height: 60px;
+            position: relative;
+            margin: 0 auto;
+        }
+        
+        .web-line {
+            position: absolute;
+            background: #6c757d;
+            transform-origin: center;
+        }
+        
+        .web-line.horizontal {
+            width: 60px;
+            height: 2px;
+            top: 50%;
+            left: 0;
+            transform: translateY(-50%);
+        }
+        
+        .web-line.vertical {
+            width: 2px;
+            height: 60px;
+            top: 0;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+        
+        .web-line.diagonal-1 {
+            width: 85px;
+            height: 2px;
+            top: 50%;
+            left: -12.5px;
+            transform: translateY(-50%) rotate(45deg);
+        }
+        
+        .web-line.diagonal-2 {
+            width: 85px;
+            height: 2px;
+            top: 50%;
+            left: -12.5px;
+            transform: translateY(-50%) rotate(-45deg);
+        }
+        
+        .web-circle {
+            position: absolute;
+            border: 1px solid #6c757d;
+            border-radius: 50%;
+        }
+        
+        .web-circle.c1 {
+            width: 15px;
+            height: 15px;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+        }
+        
+        .web-circle.c2 {
+            width: 30px;
+            height: 30px;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+        }
+        
+        .web-circle.c3 {
+            width: 45px;
+            height: 45px;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+        }
+        
+        .spider {
+            position: absolute;
+            width: 8px;
+            height: 8px;
+            background: #343a40;
+            border-radius: 50%;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            z-index: 10;
+            animation: spider-move 3s ease-in-out infinite;
+        }
+        
+        .spider::before {
+            content: '';
+            position: absolute;
+            width: 12px;
+            height: 12px;
+            border: 1px solid #343a40;
+            border-radius: 50%;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+        }
+        
+        @keyframes spider-move {
+            0%, 100% { transform: translate(-50%, -50%); }
+            25% { transform: translate(-30%, -30%); }
+            50% { transform: translate(-70%, -50%); }
+            75% { transform: translate(-50%, -70%); }
+        }
+        
+        .navigation {
+            margin-top: 3rem;
+            text-align: center;
+        }
+        
+        .back-link {
+            display: inline-block;
+            margin: 1rem;
+            padding: 1rem 2rem;
+            background: linear-gradient(135deg, #666, #888);
+            color: white;
+            text-decoration: none;
+            border-radius: 25px;
+            font-weight: bold;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(102, 102, 102, 0.3);
+        }
+        
+        .back-link:hover {
+            background: linear-gradient(135deg, #888, #AAA);
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(102, 102, 102, 0.4);
+        }
+        
+        /* 新的物品布局：蜘蛛网和文字分开 */
+        .item-container {
+            position: relative;
+            width: 120px;
+            height: 120px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+        
+        .spider-web-standalone {
+            width: 80px;
+            height: 80px;
+            position: relative;
+        }
+        
+        .item-text-standalone {
+            font-size: 16px;
+            font-weight: bold;
+            color: #333;
+            text-align: center;
+            cursor: pointer;
+            padding: 5px 10px;
+            border-radius: 5px;
+            transition: all 0.3s ease;
+        }
+        
+        .item-text-standalone:hover {
+            background-color: rgba(102, 102, 102, 0.1);
+            transform: scale(1.05);
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="classroom-container">
+            <h1 class="classroom-title">教室</h1>
+            
+            <div class="items-grid">
+                <div class="item-container">
+                    <div class="spider-web-standalone">
+                        <div class="web-line horizontal"></div>
+                        <div class="web-line vertical"></div>
+                        <div class="web-line diagonal-1"></div>
+                        <div class="web-line diagonal-2"></div>
+                        <div class="web-circle c1"></div>
+                        <div class="web-circle c2"></div>
+                        <div class="web-circle c3"></div>
+                        <div class="spider"></div>
+                    </div>
+                    <div class="item-text-standalone" onclick="handleItemClick(this, '塑料袋')">塑料袋</div>
+                </div>
+                
+                <div class="item-container">
+                    <div class="spider-web-standalone">
+                        <div class="web-line horizontal"></div>
+                        <div class="web-line vertical"></div>
+                        <div class="web-line diagonal-1"></div>
+                        <div class="web-line diagonal-2"></div>
+                        <div class="web-circle c1"></div>
+                        <div class="web-circle c2"></div>
+                        <div class="web-circle c3"></div>
+                        <div class="spider"></div>
+                    </div>
+                    <div class="item-text-standalone" onclick="handleItemClick(this, '锤子')">锤子</div>
+                </div>
+                
+                <div class="item-container">
+                    <div class="spider-web-standalone">
+                        <div class="web-line horizontal"></div>
+                        <div class="web-line vertical"></div>
+                        <div class="web-line diagonal-1"></div>
+                        <div class="web-line diagonal-2"></div>
+                        <div class="web-circle c1"></div>
+                        <div class="web-circle c2"></div>
+                        <div class="web-circle c3"></div>
+                        <div class="spider"></div>
+                    </div>
+                    <div class="item-text-standalone" onclick="handleItemClick(this, '黑板')">黑板</div>
+                </div>
+                
+                <div class="item-container">
+                    <div class="spider-web-standalone">
+                        <div class="web-line horizontal"></div>
+                        <div class="web-line vertical"></div>
+                        <div class="web-line diagonal-1"></div>
+                        <div class="web-line diagonal-2"></div>
+                        <div class="web-circle c1"></div>
+                        <div class="web-circle c2"></div>
+                        <div class="web-circle c3"></div>
+                        <div class="spider"></div>
+                    </div>
+                    <div class="item-text-standalone" onclick="handleItemClick(this, '粉笔')">粉笔</div>
+                </div>
+                
+                <div class="item-container">
+                    <div class="spider-web-standalone">
+                        <div class="web-line horizontal"></div>
+                        <div class="web-line vertical"></div>
+                        <div class="web-line diagonal-1"></div>
+                        <div class="web-line diagonal-2"></div>
+                        <div class="web-circle c1"></div>
+                        <div class="web-circle c2"></div>
+                        <div class="web-circle c3"></div>
+                        <div class="spider"></div>
+                    </div>
+                    <div class="item-text-standalone" onclick="handleItemClick(this, '课桌')">课桌</div>
+                </div>
+                
+                <div class="item-container">
+                    <div class="spider-web-standalone">
+                        <div class="web-line horizontal"></div>
+                        <div class="web-line vertical"></div>
+                        <div class="web-line diagonal-1"></div>
+                        <div class="web-line diagonal-2"></div>
+                        <div class="web-circle c1"></div>
+                        <div class="web-circle c2"></div>
+                        <div class="web-circle c3"></div>
+                        <div class="spider"></div>
+                    </div>
+                    <div class="item-text-standalone" onclick="handleItemClick(this, '椅子')">椅子</div>
+                </div>
+                
+                <div class="item-container">
+                    <div class="spider-web-standalone">
+                        <div class="web-line horizontal"></div>
+                        <div class="web-line vertical"></div>
+                        <div class="web-line diagonal-1"></div>
+                        <div class="web-line diagonal-2"></div>
+                        <div class="web-circle c1"></div>
+                        <div class="web-circle c2"></div>
+                        <div class="web-circle c3"></div>
+                        <div class="spider"></div>
+                    </div>
+                    <div class="item-text-standalone" onclick="handleItemClick(this, '桌垫')">桌垫</div>
+                </div>
+                
+                <div class="item-container">
+                    <div class="spider-web-standalone">
+                        <div class="web-line horizontal"></div>
+                        <div class="web-line vertical"></div>
+                        <div class="web-line diagonal-1"></div>
+                        <div class="web-line diagonal-2"></div>
+                        <div class="web-circle c1"></div>
+                        <div class="web-circle c2"></div>
+                        <div class="web-circle c3"></div>
+                        <div class="spider"></div>
+                    </div>
+                    <div class="item-text-standalone" onclick="handleItemClick(this, '扫把')">扫把</div>
+                </div>
+                
+                <div class="item-container">
+                    <div class="spider-web-standalone">
+                        <div class="web-line horizontal"></div>
+                        <div class="web-line vertical"></div>
+                        <div class="web-line diagonal-1"></div>
+                        <div class="web-line diagonal-2"></div>
+                        <div class="web-circle c1"></div>
+                        <div class="web-circle c2"></div>
+                        <div class="web-circle c3"></div>
+                        <div class="spider"></div>
+                    </div>
+                    <div class="item-text-standalone" onclick="handleItemClick(this, '记事本')">记事本</div>
+                </div>
+                
+                <div class="item-container">
+                    <div class="spider-web-standalone">
+                        <div class="web-line horizontal"></div>
+                        <div class="web-line vertical"></div>
+                        <div class="web-line diagonal-1"></div>
+                        <div class="web-line diagonal-2"></div>
+                        <div class="web-circle c1"></div>
+                        <div class="web-circle c2"></div>
+                        <div class="web-circle c3"></div>
+                        <div class="spider"></div>
+                    </div>
+                    <div class="item-text-standalone" onclick="handleItemClick(this, '垃圾桶')">垃圾桶</div>
+                </div>
+                
+                <div class="item-container">
+                    <div class="spider-web-standalone">
+                        <div class="web-line horizontal"></div>
+                        <div class="web-line vertical"></div>
+                        <div class="web-line diagonal-1"></div>
+                        <div class="web-line diagonal-2"></div>
+                        <div class="web-circle c1"></div>
+                        <div class="web-circle c2"></div>
+                        <div class="web-circle c3"></div>
+                        <div class="spider"></div>
+                    </div>
+                    <div class="item-text-standalone" onclick="handleItemClick(this, '铅笔')">铅笔</div>
+                </div>
+                
+                <div class="item-container">
+                    <div class="spider-web-standalone">
+                        <div class="web-line horizontal"></div>
+                        <div class="web-line vertical"></div>
+                        <div class="web-line diagonal-1"></div>
+                        <div class="web-line diagonal-2"></div>
+                        <div class="web-circle c1"></div>
+                        <div class="web-circle c2"></div>
+                        <div class="web-circle c3"></div>
+                        <div class="spider"></div>
+                    </div>
+                    <div class="item-text-standalone" onclick="handleItemClick(this, '垃圾')">垃圾</div>
+                </div>
+                
+                <div class="item-container">
+                    <div class="spider-web-standalone">
+                        <div class="web-line horizontal"></div>
+                        <div class="web-line vertical"></div>
+                        <div class="web-line diagonal-1"></div>
+                        <div class="web-line diagonal-2"></div>
+                        <div class="web-circle c1"></div>
+                        <div class="web-circle c2"></div>
+                        <div class="web-circle c3"></div>
+                        <div class="spider"></div>
+                    </div>
+                    <div class="item-text-standalone" onclick="handleItemClick(this, '橡皮')">橡皮</div>
+                </div>
+            </div>
+            
+            <div class="navigation">
+                <a href="catalog.html" class="back-link">返回目录</a>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function handleItemClick(element, itemName) {
+            // 如果点击的是记事本
+            if (itemName === '记事本') {
+                // 直接跳转到故事页面并修改内容
+                goToStoryPage();
+            }
+            // 其他物品点击只是有视觉效果，没有其他功能
+        }
+        
+        function goToStoryPage() {
+            // 使用URL参数传递信息，让故事页面自动修改内容并显示下一个链接
+            window.location.href = 'story3_enter_room4_with_black_key.html?found=记事本&showNext=true';
+        }
+    </script>
+</body>
+</html>

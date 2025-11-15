@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>奇怪的房间 - 世界上最近的地方</title>
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+        body {
+            background: #ffffff;
+            color: #333;
+            font-family: 'Courier New', monospace;
+            margin: 0;
+            padding: 0;
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+        
+        .room-title {
+            text-align: center;
+            font-size: 2rem;
+            margin-bottom: 2rem;
+            color: #333;
+        }
+        
+        .room-description {
+            text-align: center;
+            font-size: 1.2rem;
+            margin-bottom: 3rem;
+            line-height: 1.8;
+            color: #666;
+        }
+        
+        .wall-of-m {
+            background: #f9f9f9;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            padding: 2rem;
+            margin: 2rem 0;
+            line-height: 1.2;
+            font-size: 1.1rem;
+            user-select: text;
+            white-space: pre-wrap;
+            word-break: break-all;
+            min-height: 400px;
+            position: relative;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        }
+        
+        .hidden-n {
+            color: #333;
+            cursor: text;
+            position: relative;
+        }
+        
+        .highlight-letter {
+            background: rgba(255, 255, 255, 0.8);
+            padding: 2px 4px;
+            border-radius: 3px;
+            transition: all 0.3s ease;
+        }
+        
+        .notification {
+            position: fixed;
+            background: #000000;
+            color: #ffffff;
+            padding: 0.5rem 1rem;
+            border-radius: 8px;
+            font-size: 1rem;
+            font-weight: bold;
+            z-index: 1000;
+            opacity: 0;
+            pointer-events: none;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+            transform: translateX(-50%);
+            white-space: nowrap;
+        }
+        
+        .notification.show {
+            opacity: 1;
+        }
+        
+        .navigation {
+            text-align: center;
+            margin-top: 3rem;
+        }
+        
+        .back-link {
+            display: inline-block;
+            margin: 1rem;
+            padding: 1rem 2rem;
+            background: linear-gradient(135deg, #666, #888);
+            color: white;
+            text-decoration: none;
+            border-radius: 25px;
+            font-weight: bold;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(102, 102, 102, 0.3);
+        }
+        
+        .back-link:hover {
+            background: linear-gradient(135deg, #888, #AAA);
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(102, 102, 102, 0.4);
+        }
+        
+        .selection-hint {
+            text-align: center;
+            font-size: 0.9rem;
+            color: #999;
+            margin-top: 1rem;
+            font-style: italic;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1 class="room-title">奇怪的房间</h1>
+        
+        <div class="room-description">
+            房间里一面墙上满是"M"字。<br>
+            四方形的墙壁自是不用说了，连从天花板到地板全都是。光是看着就觉得快要疯了。
+        </div>
+        
+        <div class="wall-of-m" id="wallOfM">
+MMMMMMMMMM
+ММММММММ
+МММММММММММММ ММММММММ
+MMMMMMMMMMMMMMMMMMMMMMMMMM MMMMMMMMMMMMMMMMMMMMMMMMMMM MMMMMMMMMMMMMMMMMMMMMMMMMMM MMMMMMMMMMMMMM
+MM MMMMMMMMMM
+ММММММММ
+МММММММММММММ ММММММММ
+MMMMMMMMMMMMMMMMMMMMMMMMMM MMMMMMMMMMMMMMMMMMMMMMMMMMM MMMMMMMMMMMMMMMMMMMMMMMMMMM MMMMMMMMMMMMMM
+MMMMMMMMMMMMMMMMMM
+MMMMMM MMMMMMMMMM
+ММММММММ
+МММММММММММММ ММММММММ
+MMMMMMMMMMMMMMMMMMMMMMMMMM MMMMMMMMMMMMMMMMMMMMMMMMMM MMMMMMMMMMMMMMMMMMMMMMMMMMM MMMMMMMMMMMMMM
+MMMMMMMMMMMMMMMMMM
+MMMMMMMMMMMMMMMMMMMMMMMMMM MMMMMMMMMMMMMMMMMMMMMMMMMMM <span class="hidden-n">N</span>MMMMMMMMMMMMMMMMMMMMMMMM
+MMMMMMMMMMMMMMMMMMMMMMMMMM MMMMMMMMMMMMMMMMMMMMMMMMMM
+        </div>
+        
+        <div class="selection-hint">
+            试试单独框选文字...
+        </div>
+        
+        <div class="navigation">
+            <a href="catalog.html" class="back-link">返回目录</a>
+            <a href="story3_enter_room4_with_？？_key.html" class="back-link">返回故事</a>
+        </div>
+    </div>
+    
+    <div class="notification" id="notification">黑色</div>
+
+    <script>
+        let notification = document.getElementById('notification');
+        let wallOfM = document.getElementById('wallOfM');
+        
+        function showNotification(element) {
+            const rect = element.getBoundingClientRect();
+            const notificationWidth = 80; // 预估宽度
+            
+            notification.style.left = (rect.left + rect.width / 2) + 'px';
+            notification.style.top = (rect.top - 40) + 'px';
+            notification.classList.add('show');
+            
+            setTimeout(() => {
+                notification.classList.remove('show');
+            }, 2000);
+        }
+        
+        // 监听文本选择变化
+        document.addEventListener('selectionchange', function() {
+            const selection = window.getSelection();
+            const selectedText = selection.toString().trim();
+            
+            // 检查是否选中了单个"N"
+            if (selectedText === 'N') {
+                // 尝试找到被选中的N元素
+                const range = selection.getRangeAt(0);
+                const selectedElement = range.startContainer.nodeType === Node.TEXT_NODE 
+                    ? range.startContainer.parentElement 
+                    : range.startContainer;
+                
+                if (selectedElement.classList.contains('hidden-n')) {
+                    showNotification(selectedElement);
+                }
+            }
+        });
+        
+        // 为隐藏的N添加特殊样式效果
+        const hiddenN = document.querySelector('.hidden-n');
+        if (hiddenN) {
+            hiddenN.addEventListener('mouseenter', function() {
+                this.style.backgroundColor = 'rgba(255, 255, 255, 0.2)';
+                this.style.borderRadius = '3px';
+                this.style.transition = 'all 0.3s ease';
+            });
+            
+            hiddenN.addEventListener('mouseleave', function() {
+                this.style.backgroundColor = '';
+                this.style.borderRadius = '';
+            });
+        }
+        
+        // 点击通知隐藏
+        notification.addEventListener('click', function() {
+            this.classList.remove('show');
+        });
+        
+        // 键盘事件 - 按ESC关闭通知
+        document.addEventListener('keydown', function(e) {
+            if (e.key === 'Escape') {
+                notification.classList.remove('show');
+            }
+        });
+    </script>
+</body>
+</html>

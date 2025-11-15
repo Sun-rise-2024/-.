@@ -1,0 +1,521 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>观察进入了第二个房间的三人 - 世界上最近的地方</title>
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+        .story-container {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 2rem;
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            margin-top: 2rem;
+        }
+        
+        .story-title {
+            text-align: center;
+            color: #333;
+            font-size: 2.5rem;
+            margin-bottom: 2rem;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
+        }
+        
+        .story-content {
+            line-height: 2;
+            font-size: 1.1rem;
+            color: #333;
+            text-indent: 2em;
+        }
+        
+        .story-content p {
+            margin-bottom: 1.5rem;
+        }
+        
+        .blackboard {
+            background: #2c3e50;
+            color: #ecf0f1;
+            padding: 1.5rem;
+            border-radius: 8px;
+            font-family: 'Courier New', monospace;
+            margin: 2rem 0;
+            box-shadow: 0 4px 15px rgba(44, 62, 80, 0.3);
+            cursor: text;
+            user-select: text;
+            position: relative;
+        }
+        
+        .white-text {
+            color: #fff;
+            font-weight: bold;
+        }
+        
+        .story-link {
+            color: #0066CC;
+            text-decoration: underline;
+            font-weight: bold;
+            cursor: pointer;
+            position: relative;
+        }
+        
+        .story-link:hover {
+            color: #0080FF;
+            background-color: rgba(0, 128, 255, 0.1);
+            padding: 2px 4px;
+            border-radius: 3px;
+        }
+        
+        .blood-text-link {
+            color: #8B0000;
+            text-decoration: underline;
+            font-weight: bold;
+            cursor: pointer;
+            position: relative;
+        }
+        
+        .blood-text-link:hover {
+            color: #DC143C;
+            background-color: rgba(220, 20, 60, 0.1);
+            padding: 2px 4px;
+            border-radius: 3px;
+        }
+        
+        .room-link {
+            color: #0066CC;
+            text-decoration: underline;
+            font-weight: bold;
+            cursor: pointer;
+            position: relative;
+        }
+        
+        .room-link:hover {
+            color: #0080FF;
+            background-color: rgba(0, 128, 255, 0.1);
+            padding: 2px 4px;
+            border-radius: 3px;
+        }
+        
+        .around-link {
+            color: #228B22;
+            text-decoration: underline;
+            font-weight: bold;
+            cursor: pointer;
+            position: relative;
+        }
+        
+        .around-link:hover {
+            color: #32CD32;
+            background-color: rgba(34, 139, 34, 0.1);
+            padding: 2px 4px;
+            border-radius: 3px;
+        }
+        
+        .white-link {
+            color: #fff;
+            text-decoration: underline;
+            font-weight: bold;
+            cursor: pointer;
+        }
+        
+        .white-link:hover {
+            color: #ffff99;
+            background-color: rgba(255, 255, 153, 0.2);
+            padding: 2px 4px;
+            border-radius: 3px;
+        }
+        
+        .navigation {
+            margin-top: 3rem;
+            text-align: center;
+        }
+        
+        .back-link {
+            display: inline-block;
+            margin: 1rem;
+            padding: 1rem 2rem;
+            background: linear-gradient(135deg, #666, #888);
+            color: white;
+            text-decoration: none;
+            border-radius: 25px;
+            font-weight: bold;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(102, 102, 102, 0.3);
+        }
+        
+        .back-link:hover {
+            background: linear-gradient(135deg, #888, #AAA);
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(102, 102, 102, 0.4);
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="story-container">
+            <h1 class="story-title">观察进入了第二个房间的三人</h1>
+            
+            <div class="story-content">
+                <p>三个人一进屋，这个房间的铁门就自动关上了，发出"嘎吱"的很大的一声。</p>
+                <p>"这个房间怎么和刚才的房间一模一样啊！"</p>
+                <p>凉介环视着<span class="room-link" onclick="showRoomDescription()">房间</span>，情不自禁地嘀咕道。</p>
+                <p>这是一个让人感觉像是在地下室里的，没有窗户的灰色毛坯屋子。</p>
+                <p>而且这个房间也和刚才的房间一样，门对面的墙上嵌着一块写着白字的黑板子。</p>
+                <p>因为房间里除了板子以外空无一物，所以他们的目光自然而然地锁在了板子上。"先读一下板上的字吧。</p>
+                <p>春人说着，三个人走近黑板。</p>
+                
+                <div class="blackboard" data-real-text="2．为缀整命要＿ABCDEFGH">
+                    需要从这个房间里出去。门在哪里？
+                </div>
+                
+                <div class="white-text" style="text-indent: 2em; margin-bottom: 1.5rem;">
+                    <p>这个房间的谜题，内容非常简单。</p>
+                </div>
+                
+                <p>"喂，接下来要怎么办呢？"</p>
+                <p>凉介读着板子上的文字，又像是在自言自语，又像是在问另外两人。没有人回答他。</p>
+                <p>凉介转过头，看到因为恐惧而瞪大了眼睛的两个人。</p>
+                <p>"喂，凉介，你快看呐！"</p>
+                <p>春人一脸急切地样子，催促着凉介注意。</p>
+                <p>"嗯。怎么了？发生了什么？"</p>
+                <p>"别问了，你赶紧看！"</p>
+                
+                <p>凉介的目光顺着春人手指看去</p>
+                <p>"咋啦，墙壁有什么奇怪的地方吗"</p>
+                <p>"不知道，但是我感觉这个墙壁上有着什么东西，虽然似乎并不重要，但是确确实实有着什么东西，我也不完全明白那是什么"</p>
+                <p>春人抱着胳膊若有所思。</p>
+                <p>"根据那张卡片，凉介的职务是解释者，他能解释看到的、感受到的。春人看着凉介的眼睛问道："能给我们解释出点什么吗？"</p>
+                
+                <p>凉介看着春人，突然戏精上身，用做作的夸张语气激昂地说道：</p>
+                <p>"好哇！那么接下来！就让我～来向你们二位、以及此时此刻，正在某个地方收听本节目的观察者，对现在的情况进行解说。请用心听好了！请谨记在心然后一字一句世代相传下…"</p>
+                <p>"好了不用了，我明白了。"</p>
+                <p>凉介难得的一次演讲，被春人突然打断，仿佛在说没你什么事了。</p>
+                <p>"喂，你不是叫我'现在给我们解释一下'的吗？放弃得也太早了吧？"</p>
+                <p>"不，不是，我并没有放弃。凉介，你刚才看到我，心里想了什么吗？"</p>
+                <p>"什么？啊？什么意思？"</p>
+                <p>春人好像自己明白了什么，凉介和悠马却没跟上他的思维。</p>
+                
+                <p>"现在，我明白了。我想你们可能不明白，只有我明白了。"春人小心翼翼地斟酌着用词，解释道。</p>
+                <p>"有另一页。"</p>
+                <p>"这个…在另一页上能看到这个墙壁上有什么东西"</p>
+                <p>"虽然我也完全不知道是怎么回事…。"</p>
+                <p>悠马听了这个前言不搭后语的回答，也附和着，</p>
+                <p>"真的，虽然完全不知道，但我只知道了'有不符合常理的事情发生了'。凉介，你能有意识地向观察者传达信息吗？"</p>
+                <p>听到这句话，凉介环视了一下<span class="around-link" onclick="showAroundDescription()">四周</span>。</p>
+                
+                <p>然后，他一边捂着头，一边像是想到了什么似的叫了起来。</p>
+                <p>"啊，我可能知道了。不，不可能。明明其实我完全不知道的。为什么呢……"</p>
+                <p>凉介此刻全身心感受到了这种难以置信的感觉，大声喊了出来。</p>
+                <p>"我心里只要一想，就明白了那种在解释的感觉。原来是这样啊，还挺有意思。"</p>
+                <p>这样说着，凉介摸了摸下巴。</p>
+                <p>"刚才在房间里到按钮的时候，我也有过同样的感觉。原来谜语让我按按钮，是想让我来把按钮的情况对解释给观察者吗？"</p>
+                <p>"在刚才的房间里，那样做到了吗？"</p>
+                <p>悠马对这句话有了反应，</p>
+                <p>"那这个房间的谜题，也许该轮到我的设定发挥作用了。"</p>
+                <p>悠马用手扶额，歪头自言自语：</p>
+                <p>"我的设定是，幻想者。该做什么好呢？"</p>
+                
+                <p>"你想象个什么试试。"</p>
+                <p>春人笑着说，</p>
+                <p>"说不定会像凉介一样，引起什么变化呢。"</p>
+                <p>"嗯，我明白了，让我试试看。"</p>
+                <p>悠马在空无一物的房间里闭目沉思了起来。</p>
+                <p><span style="color: #000; font-weight: bold;">**</span><span class="white-text">随即，那面墙上出现了一扇门。</span></p>
+                <p><span style="color: #000; font-weight: bold;">**</span><a href="room3.html" class="white-link">观察看到门的三人</a></p>
+            </div>
+            
+            <div class="navigation">
+                <a href="catalog.html" class="back-link">返回目录</a>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function showBloodText() {
+            // 创建一个模态框来显示用血写下的文字
+            const modal = document.createElement('div');
+            modal.style.cssText = `
+                position: fixed;
+                top: 0;
+                left: 0;
+                width: 100%;
+                height: 100%;
+                background: rgba(0, 0, 0, 0.8);
+                display: flex;
+                justify-content: center;
+                align-items: center;
+                z-index: 1000;
+                cursor: pointer;
+            `;
+            
+            const content = document.createElement('div');
+            content.style.cssText = `
+                background: #8B0000;
+                color: #fff;
+                padding: 3rem;
+                border-radius: 15px;
+                text-align: center;
+                font-family: 'Courier New', monospace;
+                font-size: 1.2rem;
+                max-width: 600px;
+                box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+                cursor: auto;
+            `;
+            
+            content.innerHTML = `
+                <h3 style="margin-bottom: 2rem; color: #fff;">用血写下的文字：</h3>
+                <div style="font-family: 'Courier New', monospace; font-size: 1.3rem; margin: 2rem 0; line-height: 2.2;">
+                    <div style="display: inline-block; transform: rotate(-12deg) scale(0.9, 1.4); margin: 0 -2px; height: 1.6em; vertical-align: top;">
+                        <span style="display: block; transform: rotate(3deg);">又</span>
+                        <span style="display: block; transform: rotate(-8deg); margin-top: -0.3em;">见</span>
+                    </div>
+                    <div style="display: inline-block; transform: rotate(15deg) scale(1.2, 0.6); margin: 0 -2px; height: 0.7em; vertical-align: bottom;">
+                        <span style="display: block; transform: rotate(-5deg);">祭</span>
+                    </div>
+                    <div style="display: inline-block; transform: rotate(-8deg) scale(0.8, 1.8); margin: 0 -2px; height: 2em; vertical-align: top;">
+                        <span style="display: block; transform: rotate(6deg);">耂</span>
+                        <span style="display: block; transform: rotate(-4deg); margin-top: -0.2em;">日</span>
+                    </div>
+                    <div style="display: inline-block; transform: rotate(18deg) scale(1.1, 0.9); margin: 0 -2px; height: 1em; vertical-align: middle;">，</div>
+                    
+                    <div style="display: inline-block; transform: rotate(-6deg) scale(0.7, 2.1); margin: 0 -2px; height: 2.2em; vertical-align: top;">
+                        <span style="display: block; transform: rotate(2deg);">求</span>
+                    </div>
+                    <div style="display: inline-block; transform: rotate(11deg) scale(1.6, 0.5); margin: 0 -2px; height: 0.6em; vertical-align: bottom;">
+                        <span style="display: block; transform: rotate(-7deg);">你</span>
+                    </div>
+                    <div style="display: inline-block; transform: rotate(-18deg) scale(0.9, 1.3); margin: 0 -2px; height: 1.4em; vertical-align: middle;">
+                        <span style="display: block; transform: rotate(4deg);">占</span>
+                        <span style="display: block; transform: rotate(-9deg); margin-top: -0.2em;">又</span>
+                    </div>
+                    <div style="display: inline-block; transform: rotate(7deg) scale(1.1, 1.6); margin: 0 -2px; height: 1.8em; vertical-align: top;">
+                        <span style="display: block; transform: rotate(-3deg);">攵</span>
+                        <span style="display: block; transform: rotate(8deg); margin-top: -0.1em;">戈</span>
+                    </div>
+                    
+                    <div style="display: inline-block; transform: rotate(-14deg) scale(0.6, 2.2); margin: 0 -2px; height: 2.4em; vertical-align: top;">
+                        <span style="display: block; transform: rotate(5deg);">辶</span>
+                        <span style="display: block; transform: rotate(-6deg);">反</span>
+                    </div>
+                    <div style="display: inline-block; transform: rotate(9deg) scale(1.4, 0.8); margin: 0 -2px; height: 0.9em; vertical-align: bottom;">
+                        <span style="display: block; transform: rotate(-2deg);">回</span>
+                    </div>
+                    <div style="display: inline-block; transform: rotate(-21deg) scale(1.0, 1.5); margin: 0 -2px; height: 1.7em; vertical-align: middle;">
+                        <span style="display: block; transform: rotate(7deg);">目</span>
+                    </div>
+                    <div style="display: inline-block; transform: rotate(4deg) scale(1.3, 0.7); margin: 0 -2px; height: 0.8em; vertical-align: bottom;">
+                        <span style="display: block; transform: rotate(-5deg);">录</span>
+                    </div>
+                    
+                    <div style="display: inline-block; transform: rotate(-16deg) scale(0.8, 1.9); margin: 0 -2px; height: 2.1em; vertical-align: top;">
+                        <span style="display: block; transform: rotate(2deg);">就</span>
+                    </div>
+                    <div style="display: inline-block; transform: rotate(13deg) scale(1.2, 0.8); margin: 0 -2px; height: 0.9em; vertical-align: bottom;">
+                        <span style="display: block; transform: rotate(-4deg);">能</span>
+                    </div>
+                    <div style="display: inline-block; transform: rotate(-9deg) scale(0.7, 2.4); margin: 0 -2px; height: 2.6em; vertical-align: top;">
+                        <span style="display: block; transform: rotate(6deg);">辶</span>
+                        <span style="display: block; transform: rotate(-8deg); margin-top: -0.1em;">回</span>
+                    </div>
+                    <div style="display: inline-block; transform: rotate(20deg) scale(1.5, 0.6); margin: 0 -2px; height: 0.7em; vertical-align: bottom;">
+                        <span style="display: block; transform: rotate(-3deg);">到</span>
+                    </div>
+                    
+                    <div style="display: inline-block; transform: rotate(-5deg) scale(1.1, 1.2); margin: 0 -2px; height: 1.3em; vertical-align: middle;">
+                        <span style="display: block; transform: rotate(1deg);">又</span>
+                        <span style="display: block; transform: rotate(-7deg); margin-top: -0.2em;">见</span>
+                    </div>
+                    <div style="display: inline-block; transform: rotate(8deg) scale(0.9, 1.4); margin: 0 -2px; height: 1.6em; vertical-align: top;">
+                        <span style="display: block; transform: rotate(-2deg);">察</span>
+                    </div>
+                    <div style="display: inline-block; transform: rotate(-22deg) scale(0.8, 1.7); margin: 0 -2px; height: 1.9em; vertical-align: middle;">
+                        <span style="display: block; transform: rotate(4deg);">的</span>
+                    </div>
+                    <div style="display: inline-block; transform: rotate(6deg) scale(1.4, 0.7); margin: 0 -2px; height: 0.8em; vertical-align: bottom;">
+                        <span style="display: block; transform: rotate(-5deg);">世</span>
+                    </div>
+                    <div style="display: inline-block; transform: rotate(-13deg) scale(1.0, 1.6); margin: 0 -2px; height: 1.8em; vertical-align: middle;">
+                        <span style="display: block; transform: rotate(8deg);">界</span>
+                    </div>
+                </div>
+                <p style="font-size: 1rem; opacity: 0.8;">（点击任意位置关闭）</p>
+            `;
+            
+            modal.appendChild(content);
+            document.body.appendChild(modal);
+            
+            modal.addEventListener('click', function() {
+                document.body.removeChild(modal);
+            });
+        }
+        
+        function showRoomDescription() {
+            const modal = document.createElement('div');
+            modal.style.cssText = `
+                position: fixed;
+                top: 0;
+                left: 0;
+                width: 100%;
+                height: 100%;
+                background: rgba(0, 0, 0, 0.8);
+                display: flex;
+                justify-content: center;
+                align-items: center;
+                z-index: 1000;
+                cursor: pointer;
+            `;
+            
+            const content = document.createElement('div');
+            content.style.cssText = `
+                background: #2c3e50;
+                color: #ecf0f1;
+                padding: 3rem;
+                border-radius: 15px;
+                text-align: center;
+                font-family: 'Courier New', monospace;
+                font-size: 1.1rem;
+                max-width: 600px;
+                box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+                cursor: auto;
+                line-height: 1.8;
+            `;
+            
+            content.innerHTML = `
+                <h3 style="margin-bottom: 2rem; color: #ecf0f1;">房间：</h3>
+                <p style="text-align: left; margin-bottom: 1.5rem;">这个房间是和刚才的房间简直没什么两样。</p>
+                <p style="text-align: left; margin-bottom: 1.5rem;">10平方米大小的地下室一样的房间。</p>
+                <p style="text-align: left; margin-bottom: 1.5rem;">门只有我们进来的那扇，</p>
+                <p style="text-align: left; margin-bottom: 1.5rem;">正面的墙壁上，镶着一块和刚才一样的黑色牌子。左右什么都没有，只有灰色的墙壁。墙壁。</p>
+                <p style="text-align: left; margin-bottom: 1.5rem;">眼睛渐渐失去色彩感了。</p>
+                <p style="text-align: left; margin-bottom: 1.5rem;">好想赶快出去。</p>
+                <p style="text-align: left; margin-bottom: 2rem;">要是一直待在这样的地方，人会发疯的。</p>
+                <p style="font-size: 1rem; opacity: 0.8;">（点击任意位置关闭）</p>
+            `;
+            
+            modal.appendChild(content);
+            document.body.appendChild(modal);
+            
+            modal.addEventListener('click', function() {
+                document.body.removeChild(modal);
+            });
+        }
+        
+        function showAroundDescription() {
+            const modal = document.createElement('div');
+            modal.style.cssText = `
+                position: fixed;
+                top: 0;
+                left: 0;
+                width: 100%;
+                height: 100%;
+                background: rgba(0, 0, 0, 0.8);
+                display: flex;
+                justify-content: center;
+                align-items: center;
+                z-index: 1000;
+                cursor: pointer;
+            `;
+            
+            const content = document.createElement('div');
+            content.style.cssText = `
+                background: #228B22;
+                color: #fff;
+                padding: 3rem;
+                border-radius: 15px;
+                text-align: center;
+                font-family: 'Courier New', monospace;
+                font-size: 1.1rem;
+                max-width: 600px;
+                box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+                cursor: auto;
+                line-height: 1.8;
+            `;
+            
+            content.innerHTML = `
+                <h3 style="margin-bottom: 2rem; color: #fff;">四周：</h3>
+                <p style="text-align: left; margin-bottom: 1.5rem;">四周还是那10平方米的屋子，狭小逼仄。入口唯有身后那道门，前方墙体上，嵌着一块与之前毫无二致的黑色牌子，在这死寂的空间里散发着莫名的压抑。</p>
+                <p style="text-align: left; margin-bottom: 2rem;">但是在这压抑之外，我感受到了一种莫名的东西，一种强烈到可以确定它存在但是又莫名的，甚至不知道他是否在物质层面的东西。</p>
+                <p style="text-align: left; margin-bottom: 2rem;">想到这，压抑的氛围似乎淡了下来。</p>
+                <p style="font-size: 1rem; opacity: 0.8;">（点击任意位置关闭）</p>
+            `;
+            
+            modal.appendChild(content);
+            document.body.appendChild(modal);
+            
+            modal.addEventListener('click', function() {
+                document.body.removeChild(modal);
+            });
+        }
+        
+        // 文字加密功能 - 复制内容替换
+        document.addEventListener('DOMContentLoaded', function() {
+            const blackboardElements = document.querySelectorAll('.blackboard');
+            
+            blackboardElements.forEach(element => {
+                const fakeText = "2．为件文命要＿ABCDEFGH";
+                
+                // 使用现代Clipboard API和传统方法
+                element.addEventListener('copy', function(e) {
+                    // 阻止默认复制行为
+                    e.preventDefault();
+                    
+                    // 尝试使用现代Clipboard API
+                    if (navigator.clipboard && navigator.clipboard.writeText) {
+                        navigator.clipboard.writeText(fakeText).then(() => {
+                            console.log('文字已加密复制到剪贴板');
+                        }).catch(err => {
+                            console.error('Clipboard API失败:', err);
+                            // 回退到传统方法
+                            fallbackCopyText(fakeText);
+                        });
+                    } else {
+                        // 使用传统方法
+                        fallbackCopyText(fakeText);
+                    }
+                    
+                    // 更新剪贴板事件的数据
+                    if (e.clipboardData) {
+                        e.clipboardData.setData('text/plain', fakeText);
+                    }
+                });
+                
+                // 传统复制方法回退
+                function fallbackCopyText(text) {
+                    const textArea = document.createElement('textarea');
+                    textArea.value = text;
+                    textArea.style.position = 'fixed';
+                    textArea.style.left = '-999999px';
+                    textArea.style.top = '-999999px';
+                    document.body.appendChild(textArea);
+                    textArea.focus();
+                    textArea.select();
+                    
+                    try {
+                        document.execCommand('copy');
+                        console.log('文字已通过传统方法加密复制');
+                    } catch (err) {
+                        console.error('传统复制方法失败:', err);
+                    }
+                    
+                    document.body.removeChild(textArea);
+                }
+            });
+        });
+        
+        // 添加页面加载动画
+        document.addEventListener('DOMContentLoaded', function() {
+            const container = document.querySelector('.story-container');
+            container.style.opacity = '0';
+            container.style.transform = 'translateY(20px)';
+            container.style.transition = 'all 0.8s ease';
+            
+            setTimeout(() => {
+                container.style.opacity = '1';
+                container.style.transform = 'translateY(0)';
+            }, 100);
+        });
+    </script>
+</body>
+</html>

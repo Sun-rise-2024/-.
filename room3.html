@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>观察进入了第三个房间的三人 - 世界上最近的地方</title>
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+        .story-container {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 2rem;
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            margin-top: 2rem;
+        }
+        
+        .story-title {
+            text-align: center;
+            color: #333;
+            font-size: 2.5rem;
+            margin-bottom: 2rem;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
+        }
+        
+        .story-content {
+            line-height: 2;
+            font-size: 1.1rem;
+            color: #333;
+            text-indent: 2em;
+        }
+        
+        .story-content p {
+            margin-bottom: 1.5rem;
+        }
+        
+        .blackboard {
+            background: #2c3e50;
+            color: #ecf0f1;
+            padding: 1.5rem;
+            border-radius: 8px;
+            font-family: 'Courier New', monospace;
+            margin: 2rem 0;
+            box-shadow: 0 4px 15px rgba(44, 62, 80, 0.3);
+            cursor: text;
+            user-select: text;
+            position: relative;
+        }
+        
+        .white-text {
+            color: #fff;
+            font-weight: bold;
+        }
+        
+        .story-link {
+            color: #0066CC;
+            text-decoration: underline;
+            font-weight: bold;
+            cursor: pointer;
+            position: relative;
+        }
+        
+        .story-link:hover {
+            color: #0080FF;
+            background-color: rgba(0, 128, 255, 0.1);
+            padding: 2px 4px;
+            border-radius: 3px;
+        }
+        
+        .black-link {
+            color: #000;
+            text-decoration: underline;
+            font-weight: bold;
+            cursor: pointer;
+            position: relative;
+            padding: 1.5rem 2.5rem;
+            display: inline-block;
+            margin-right: 2rem;
+            font-size: 1.1rem;
+            border: 2px solid #888;
+            border-radius: 8px;
+            background-color: transparent;
+            transition: all 0.3s ease;
+        }
+        
+        .black-link:hover {
+            color: #333;
+            background-color: rgba(0, 0, 0, 0.1);
+            border-color: #666;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+        }
+        
+        .blood-text-link {
+            color: #8B0000;
+            text-decoration: underline;
+            font-weight: bold;
+            cursor: pointer;
+            position: relative;
+        }
+        
+        .blood-text-link:hover {
+            color: #DC143C;
+            background-color: rgba(220, 20, 60, 0.1);
+            padding: 2px 4px;
+            border-radius: 3px;
+        }
+        
+        .room-link {
+            color: #0066CC;
+            text-decoration: underline;
+            font-weight: bold;
+            cursor: pointer;
+            position: relative;
+        }
+        
+        .room-link:hover {
+            color: #0080FF;
+            background-color: rgba(0, 128, 255, 0.1);
+            padding: 2px 4px;
+            border-radius: 3px;
+        }
+        
+        .around-link {
+            color: #228B22;
+            text-decoration: underline;
+            font-weight: bold;
+            cursor: pointer;
+            position: relative;
+        }
+        
+        .around-link:hover {
+            color: #32CD32;
+            background-color: rgba(34, 139, 34, 0.1);
+            padding: 2px 4px;
+            border-radius: 3px;
+        }
+        
+        .white-link {
+            color: #fff;
+            text-decoration: underline;
+            font-weight: bold;
+            cursor: pointer;
+        }
+        
+        .white-link:hover {
+            color: #ffff99;
+            background-color: rgba(255, 255, 153, 0.2);
+            padding: 2px 4px;
+            border-radius: 3px;
+        }
+        
+        .navigation {
+            margin-top: 3rem;
+            text-align: center;
+        }
+        
+        .back-link {
+            display: inline-block;
+            margin: 1rem;
+            padding: 1rem 2rem;
+            background: linear-gradient(135deg, #666, #888);
+            color: white;
+            text-decoration: none;
+            border-radius: 25px;
+            font-weight: bold;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(102, 102, 102, 0.3);
+        }
+        
+        .back-link:hover {
+            background: linear-gradient(135deg, #888, #AAA);
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(102, 102, 102, 0.4);
+        }
+        
+        .encrypted-text {
+            color: #ecf0f1;
+            font-family: 'Courier New', monospace;
+            cursor: text;
+            user-select: text;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="story-container">
+            <h1 class="story-title">观察进入了第三个房间的三人</h1>
+            
+            <div class="story-content">
+                <p>第三个房间也是10平米的小房间。</p>
+                <p>三人进入的门的对面的墙壁上，有另一扇门。</p>
+                <p>和第一个房间一样，那扇门旁边嵌着一块写着白字的板子。应该是写着这个房间的谜题吧。</p>
+                <p>凉介爽朗地笑着说：</p>
+                <p>"有下一扇门的话，再差至少不会再变成密室了吧？"</p>
+                <p>"这次，说不好两扇门可能会同时消失哦。"悠马也跟着微微一笑。</p>
+                <p>三个人读着木板上的白色文字。</p>
+                
+                <div class="blackboard">
+                    <div class="encrypted-text" data-real-text="3. 《的个名做＿ABCDEFGHIJKLMNOPQRSTUV">
+                        下一扇门是庄重的大门。没有钥匙无法开启。门的钥匙，会在哪里？
+                    </div>
+                </div>
+                
+                <div class="white-text" style="text-indent: 2em; margin-bottom: 1.5rem;">
+                    <p>"打不开，门锁着。门把手上有钥匙孔，应该只要把对应钥匙插进去就行了吧。"春人咔嚓咔嚓地转动着一动不动的门把手，对两人说。</p>
+                </div>
+                
+                <p>"接下来是寻宝游戏吗？"</p>
+                <p>凉介表情复杂地说。</p>
+                <p>"钥匙在刚才那个房间或者这个房间的某个地方吗？"</p>
+                <p>凉介环视新的<span class="room-link" onclick="showRoomDescription()">新的房间</span>，寻找着。</p>
+                <p>不过，他好像马上想到了什么，把视线转回两人身上，笑着说。</p>
+                <p>"还是算了吧。悠马老师，可以请你再想象一下吗？就像刚才开门一样，把钥匙嘭的一声变出来看看。拜托你了，老师。"</p>
+                <p>凉介挤挤眼，朝悠马wink了一下。</p>
+                
+                <p>"什么老师呀！"</p>
+                <p>悠马咯咯地笑着回答，似乎也不是很在意。</p>
+                <p>"我试试看。"</p>
+                
+                <p><span style="color: #000; font-weight: bold;">**</span><span class="white-text">但是，在这个场合下，悠马的空想没有起效。</span></p>
+                
+                <p>"怎么样？知道了什么吗？"</p>
+                <p>春人满怀期待地问悠马。</p>
+                <p>"不，我确实想象过钥匙，但好像什么都没发生。"</p>
+                <p>悠马解释道，</p>
+                <p>"除了钥匙以外，我还幻想了其他可以破坏门的东西，比如炸药，但都失败了。"</p>
+                <p>要是做成了那样的东西，我们也顶不住吧，凉介想着。但又想到是自己拜托的，就不敢多说了。</p>
+                <p>"在这种情况下，按照刚才的幻想，恐怕什么都做不了。"</p>
+                <p>"是吗？"</p>
+                <p>春人叹了口气：</p>
+                <p>"看来观察者也不是万能的，有能观察到的东西，也有不能观察的东西。到底观察者是怎么看到我们的呢？"</p>
+                
+                <p><a href="story3_without_key.html" class="black-link">观察没有钥匙的三人</a></p>
+            </div>
+            
+            <div class="navigation">
+                <a href="catalog.html" class="back-link">返回目录</a>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function showRoomDescription() {
+            const modal = document.createElement('div');
+            modal.style.cssText = `
+                position: fixed;
+                top: 0;
+                left: 0;
+                width: 100%;
+                height: 100%;
+                background: rgba(0, 0, 0, 0.8);
+                display: flex;
+                justify-content: center;
+                align-items: center;
+                z-index: 1000;
+                cursor: pointer;
+            `;
+            
+            const content = document.createElement('div');
+            content.style.cssText = `
+                background: #2c3e50;
+                color: #ecf0f1;
+                padding: 3rem;
+                border-radius: 15px;
+                text-align: center;
+                font-family: 'Courier New', monospace;
+                font-size: 1.1rem;
+                max-width: 600px;
+                box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+                cursor: auto;
+                line-height: 1.8;
+            `;
+            
+            content.innerHTML = `
+                <h3 style="margin-bottom: 2rem; color: #ecf0f1;">新的房间：</h3>
+                <p style="text-align: left; margin-bottom: 1.5rem;">没有，什么都没有。</p>
+                <p style="text-align: left; margin-bottom: 1.5rem;">要是有什么东西掉了的话，那我肯定早就知道了的。</p>
+                <p style="text-align: left; margin-bottom: 1.5rem;">莫非是粘在天花板上了？但天花板我也看过了，什么都没有啊。</p>
+                <p style="text-align: left; margin-bottom: 1.5rem;">难道说，这个"钥匙"不是我们想象中的那种要插进钥匙孔里的钥匙吗？</p>
+                <p style="text-align: left; margin-bottom: 2rem;">对了，说到想象，让悠马去想象不就好了嘛。这么天才的想法。不愧是我。</p>
+                <p style="font-size: 1rem; opacity: 0.8;">（点击任意位置关闭）</p>
+            `;
+            
+            modal.appendChild(content);
+            document.body.appendChild(modal);
+            
+            modal.addEventListener('click', function() {
+                document.body.removeChild(modal);
+            });
+        }
+        
+        document.addEventListener('DOMContentLoaded', function() {
+            const encryptedTexts = document.querySelectorAll('.encrypted-text');
+            encryptedTexts.forEach(function(element) {
+                element.addEventListener('copy', function(e) {
+                    const realText = this.getAttribute('data-real-text');
+                    e.preventDefault();
+                    e.clipboardData.setData('text/plain', realText);
+                    const tempElement = document.createElement('div');
+                    tempElement.style.position = 'absolute';
+                    tempElement.style.left = '-9999px';
+                    tempElement.style.top = '-9999px';
+                    tempElement.textContent = this.textContent;
+                    document.body.appendChild(tempElement);
+                    const range = document.createRange();
+                    range.selectNodeContents(tempElement);
+                    const selection = window.getSelection();
+                    selection.removeAllRanges();
+                    selection.addRange(range);
+                });
+            });
+        });
+    </script>
+</body>
+</html>

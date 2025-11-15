@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>观察用？？钥匙进入了第四个房间的三人 - 世界上最近的地方</title>
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+        .story-container {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 2rem;
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            margin-top: 2rem;
+        }
+        
+        .story-title {
+            text-align: center;
+            color: #333;
+            font-size: 2.5rem;
+            margin-bottom: 2rem;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
+        }
+        
+        .story-content {
+            line-height: 2;
+            font-size: 1.1rem;
+            color: #333;
+            text-indent: 2em;
+        }
+        
+        .story-content p {
+            margin-bottom: 1.5rem;
+        }
+        
+        .blackboard {
+            background: #2c3e50;
+            color: #ecf0f1;
+            padding: 1.5rem;
+            border-radius: 8px;
+            font-family: 'Courier New', monospace;
+            margin: 2rem 0;
+            box-shadow: 0 4px 15px rgba(44, 62, 80, 0.3);
+            cursor: text;
+            user-select: text;
+            position: relative;
+        }
+        
+        .encrypted-text {
+            color: #ecf0f1;
+            font-family: 'Courier New', monospace;
+            cursor: text;
+            user-select: text;
+        }
+        
+        .room-link {
+            color: #0066CC;
+            text-decoration: underline;
+            font-weight: bold;
+            cursor: pointer;
+            position: relative;
+        }
+        
+        .room-link:hover {
+            color: #0080FF;
+            background-color: rgba(0, 128, 255, 0.1);
+            padding: 2px 4px;
+            border-radius: 3px;
+        }
+        
+        .navigation {
+            margin-top: 3rem;
+            text-align: center;
+        }
+        
+        .back-link {
+            display: inline-block;
+            margin: 1rem;
+            padding: 1rem 2rem;
+            background: linear-gradient(135deg, #666, #888);
+            color: white;
+            text-decoration: none;
+            border-radius: 25px;
+            font-weight: bold;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(102, 102, 102, 0.3);
+        }
+        
+        .back-link:hover {
+            background: linear-gradient(135deg, #888, #AAA);
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(102, 102, 102, 0.4);
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="story-container">
+            <h1 class="story-title">观察用？？钥匙进入了第四个房间的三人</h1>
+            
+            <div class="story-content">
+                <p>出入口的墙壁正面贴着一块似曾相识的白字的牌子。三个人读了起来。</p>
+                
+                <div class="blackboard">
+                    <div class="encrypted-text" data-real-text="4．回名网网的＿ABCDEFGHIJKLMNO">
+                        有一个卧底混进去了。钥匙就在它身上，揪出它吧！
+                    </div>
+                </div>
+                
+                <p>三人看向<span class="room-link" onclick="window.open('strange_room.html', '_blank')">奇怪的房间</span></p>
+                <p>"这里写的字看起来都是'M'字，但从板子上说的"揪出它吧"是什么意思，我就不清楚了。"悠马说，</p>
+                <p>"不过，要是捡到了钥匙，我们要怎么做呢？</p>
+                <p>"也许观察者能改变世界的轨迹。"春人说。</p>
+            </div>
+            
+            <div class="navigation">
+                <a href="catalog.html" class="back-link">返回目录</a>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function showRoomDescription() {
+            const modal = document.createElement('div');
+            modal.style.cssText = `
+                position: fixed;
+                top: 0;
+                left: 0;
+                width: 100%;
+                height: 100%;
+                background: rgba(0, 0, 0, 0.8);
+                display: flex;
+                justify-content: center;
+                align-items: center;
+                z-index: 1000;
+                cursor: pointer;
+            `;
+            
+            const content = document.createElement('div');
+            content.style.cssText = `
+                background: #2c3e50;
+                color: #ecf0f1;
+                padding: 3rem;
+                border-radius: 15px;
+                text-align: center;
+                font-family: 'Courier New', monospace;
+                font-size: 1.1rem;
+                max-width: 600px;
+                box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+                cursor: auto;
+                line-height: 1.8;
+            `;
+            
+            content.innerHTML = `
+                <h3 style="margin-bottom: 2rem; color: #ecf0f1;">奇怪的房间：</h3>
+                <p style="text-align: left; margin-bottom: 1.5rem;">这个房间的墙壁上贴满了'M'字母。</p>
+                <p style="text-align: left; margin-bottom: 1.5rem;">每一个'M'都排列得整整齐齐，看起来很诡异。</p>
+                <p style="text-align: left; margin-bottom: 1.5rem;">房间的角落里似乎有什么东西在移动。</p>
+                <p style="text-align: left; margin-bottom: 2rem;">但仔细一看，却又什么都没有。</p>
+                <p style="font-size: 1rem; opacity: 0.8;">（点击任意位置关闭）</p>
+            `;
+            
+            modal.appendChild(content);
+            document.body.appendChild(modal);
+            
+            modal.addEventListener('click', function() {
+                document.body.removeChild(modal);
+            });
+        }
+        
+        document.addEventListener('DOMContentLoaded', function() {
+            const encryptedTexts = document.querySelectorAll('.encrypted-text');
+            encryptedTexts.forEach(function(element) {
+                element.addEventListener('copy', function(e) {
+                    const realText = this.getAttribute('data-real-text');
+                    e.preventDefault();
+                    e.clipboardData.setData('text/plain', realText);
+                    const tempElement = document.createElement('div');
+                    tempElement.style.position = 'absolute';
+                    tempElement.style.left = '-9999px';
+                    tempElement.style.top = '-9999px';
+                    tempElement.textContent = this.textContent;
+                    document.body.appendChild(tempElement);
+                    const range = document.createRange();
+                    range.selectNodeContents(tempElement);
+                    const selection = window.getSelection();
+                    selection.removeAllRanges();
+                    selection.addRange(range);
+                });
+            });
+        });
+    </script>
+</body>
+</html>

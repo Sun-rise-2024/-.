@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>观察用黑色钥匙进入了第四个房间的三人 - 世界上最近的地方</title>
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+        .story-container {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 2rem;
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            margin-top: 2rem;
+        }
+        
+        .story-title {
+            text-align: center;
+            color: #333;
+            font-size: 2.5rem;
+            margin-bottom: 2rem;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
+        }
+        
+        .story-content {
+            line-height: 2;
+            font-size: 1.1rem;
+            color: #333;
+            text-indent: 2em;
+        }
+        
+        .story-content p {
+            margin-bottom: 1.5rem;
+        }
+        
+        .blackboard {
+            background: #2c3e50;
+            color: #ecf0f1;
+            padding: 1.5rem;
+            border-radius: 8px;
+            font-family: 'Courier New', monospace;
+            margin: 2rem 0;
+            box-shadow: 0 4px 15px rgba(44, 62, 80, 0.3);
+            cursor: text;
+            user-select: text;
+            position: relative;
+        }
+        
+        .encrypted-text {
+            color: #ecf0f1;
+            font-family: 'Courier New', monospace;
+            cursor: text;
+            user-select: text;
+        }
+        
+        .room-link {
+            color: #0066CC;
+            text-decoration: underline;
+            font-weight: bold;
+            cursor: pointer;
+            position: relative;
+        }
+        
+        .room-link:hover {
+            color: #0080FF;
+            background-color: rgba(0, 128, 255, 0.1);
+            padding: 2px 4px;
+            border-radius: 3px;
+        }
+        
+        .navigation {
+            margin-top: 3rem;
+            text-align: center;
+        }
+        
+        .back-link {
+            display: inline-block;
+            margin: 1rem;
+            padding: 1rem 2rem;
+            background: linear-gradient(135deg, #666, #888);
+            color: white;
+            text-decoration: none;
+            border-radius: 25px;
+            font-weight: bold;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(102, 102, 102, 0.3);
+        }
+        
+        .back-link:hover {
+            background: linear-gradient(135deg, #888, #AAA);
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(102, 102, 102, 0.4);
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="story-container">
+            <h1 class="story-title">观察用黑色钥匙进入了第四个房间的三人</h1>
+            
+            <div class="story-content">
+                <p>在他们看来，第四个房间的和之前的房间完全不同。</p>
+                <p>有教室那么大，有两个出入口。恐怕是又通往下一个房间的门吧。</p>
+                <p>而且，和之前不同，这个房间的地板上摆满了剪刀、铅笔、镜子等小物件。</p>
+                <p>看到正面墙上也有着写着留言的板子后，三个人小心翼翼地慢慢走过去，生怕踩到地上的小物件。</p>
+                <p>这个房间白字写的内容很简单。</p>
+                
+                <div class="blackboard">
+                    <div class="encrypted-text" data-real-text="5．忆称址址是＿ABCDEFGH">
+                        成双成对的小物件。被排挤的是谁？
+                    </div>
+                </div>
+                
+                <p>"这似乎是个<span class="room-link" onclick="window.open('classroom.html', '_blank')">教室</span>？"</p>
+                
+                <p>凉介说：</p>
+                <p>"那，要做啥呢？"</p>
+                <p>"把这个？？带去下一个房间吧。"</p>
+                <p>春人说，</p>
+                <p>"说不好会在什么地方用到呢。"</p>
+                <p>"那我们走吧。话说回来，我们到底还要继续破解多少个房间呀？"</p>
+                <p>悠马还在发牢骚，一旁的春人已经打开了门。</p>
+                <p>接着，三个人走进了下一个房间。</p>
+            </div>
+            
+            <div class="navigation">
+                <a href="catalog.html" class="back-link">返回目录</a>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function showRoomDescription() {
+            const modal = document.createElement('div');
+            modal.style.cssText = `
+                position: fixed;
+                top: 0;
+                left: 0;
+                width: 100%;
+                height: 100%;
+                background: rgba(0, 0, 0, 0.8);
+                display: flex;
+                justify-content: center;
+                align-items: center;
+                z-index: 1000;
+                cursor: pointer;
+            `;
+            
+            const content = document.createElement('div');
+            content.style.cssText = `
+                background: #2c3e50;
+                color: #ecf0f1;
+                padding: 3rem;
+                border-radius: 15px;
+                text-align: center;
+                font-family: 'Courier New', monospace;
+                font-size: 1.1rem;
+                max-width: 600px;
+                box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+                cursor: auto;
+                line-height: 1.8;
+            `;
+            
+            content.innerHTML = `
+                <h3 style="margin-bottom: 2rem; color: #ecf0f1;">教室：</h3>
+                <p style="text-align: left; margin-bottom: 1.5rem;">这个房间就像一个标准的教室。</p>
+                <p style="text-align: left; margin-bottom: 1.5rem;">地板上散落着各种小物件，看起来像是学生们遗留的物品。</p>
+                <p style="text-align: left; margin-bottom: 1.5rem;">剪刀、铅笔、镜子等物品摆放得毫无规律。</p>
+                <p style="text-align: left; margin-bottom: 2rem;">墙上的黑板写着关于"成双成对"的问题。</p>
+                <p style="font-size: 1rem; opacity: 0.8;">（点击任意位置关闭）</p>
+            `;
+            
+            modal.appendChild(content);
+            document.body.appendChild(modal);
+            
+            modal.addEventListener('click', function() {
+                document.body.removeChild(modal);
+            });
+        }
+        
+        document.addEventListener('DOMContentLoaded', function() {
+            // 检查URL参数，如果找到"记事本"则修改内容
+            const urlParams = new URLSearchParams(window.location.search);
+            const foundItem = urlParams.get('found');
+            const showNext = urlParams.get('showNext');
+            
+            if (foundItem === '记事本') {
+                // 查找并替换"？？"为"记事本"
+                const storyContent = document.querySelector('.story-content');
+                if (storyContent) {
+                    const originalText = '把这个？？带去下一个房间吧。';
+                    const newText = '把这个记事本带去下一个房间吧。';
+                    
+                    // 替换内容
+                    storyContent.innerHTML = storyContent.innerHTML.replace(originalText, newText);
+                    
+                    // 显示提示信息
+                    const notification = document.createElement('div');
+                    notification.style.cssText = `
+                        position: fixed;
+                        top: 20px;
+                        right: 20px;
+                        background: #4CAF50;
+                        color: white;
+                        padding: 1rem 2rem;
+                        border-radius: 5px;
+                        box-shadow: 0 4px 15px rgba(76, 175, 80, 0.3);
+                        z-index: 1000;
+                        font-weight: bold;
+                    `;
+                    notification.textContent = '已找到：记事本';
+                    document.body.appendChild(notification);
+                    
+                    // 3秒后移除提示
+                    setTimeout(() => {
+                        if (document.body.contains(notification)) {
+                            document.body.removeChild(notification);
+                        }
+                    }, 3000);
+                }
+            }
+            
+            // 如果需要显示下一个链接
+            if (showNext === 'true') {
+                const storyContent = document.querySelector('.story-content');
+                if (storyContent) {
+                    // 添加下一个故事链接
+                    const nextLink = document.createElement('p');
+                    nextLink.innerHTML = '<a href="story_enter_room5.html" class="room-link">观察进入了第五个房间的三人</a>';
+                    storyContent.appendChild(nextLink);
+                }
+            }
+            
+            const encryptedTexts = document.querySelectorAll('.encrypted-text');
+            encryptedTexts.forEach(function(element) {
+                element.addEventListener('copy', function(e) {
+                    const realText = this.getAttribute('data-real-text');
+                    e.preventDefault();
+                    e.clipboardData.setData('text/plain', realText);
+                    const tempElement = document.createElement('div');
+                    tempElement.style.position = 'absolute';
+                    tempElement.style.left = '-9999px';
+                    tempElement.style.top = '-9999px';
+                    tempElement.textContent = this.textContent;
+                    document.body.appendChild(tempElement);
+                    const range = document.createRange();
+                    range.selectNodeContents(tempElement);
+                    const selection = window.getSelection();
+                    selection.removeAllRanges();
+                    selection.addRange(range);
+                });
+            });
+        });
+    </script>
+</body>
+</html>

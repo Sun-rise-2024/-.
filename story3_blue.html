@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>观察按下蓝色按钮的三人 - 世界上最近的地方</title>
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+        .story-container {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 2rem;
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            margin-top: 2rem;
+        }
+        
+        .story-title {
+            text-align: center;
+            color: #0066CC;
+            font-size: 2.5rem;
+            margin-bottom: 2rem;
+            text-shadow: 2px 2px 4px rgba(0, 102, 204, 0.1);
+        }
+        
+        .story-content {
+            line-height: 2;
+            font-size: 1.1rem;
+            color: #333;
+            text-indent: 2em;
+        }
+        
+        .story-content p {
+            margin-bottom: 1.5rem;
+        }
+        
+        .story-link {
+            color: #0066CC;
+            text-decoration: underline;
+            font-weight: bold;
+            cursor: pointer;
+        }
+        
+        .story-link:hover {
+            color: #0080FF;
+            background-color: rgba(0, 128, 255, 0.1);
+            padding: 2px 4px;
+            border-radius: 3px;
+        }
+        
+        .navigation {
+            margin-top: 3rem;
+            text-align: center;
+        }
+        
+        .back-link {
+            display: inline-block;
+            margin: 1rem;
+            padding: 1rem 2rem;
+            background: linear-gradient(135deg, #0066CC, #0080FF);
+            color: white;
+            text-decoration: none;
+            border-radius: 25px;
+            font-weight: bold;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(0, 102, 204, 0.3);
+        }
+        
+        .back-link:hover {
+            background: linear-gradient(135deg, #0080FF, #3399FF);
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(0, 102, 204, 0.4);
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="story-container">
+            <h1 class="story-title">观察按下蓝色按钮的三人</h1>
+            
+            <div class="story-content">
+                <p>春人按下蓝色按钮，房间里响起"咔嚓"一声沉重的声响。</p>
+                <p>门好像开了。</p>
+                
+                <p>"按对按钮了吗？"</p>
+                <p>凉介歪着头问道。</p>
+                <p>"你们觉得按下的会是对的按钮吗？"</p>
+                <p>悠马挤出了一丝笑容。</p>
+                
+                <p>"不管是选对了还是错了，我们可能永远都没法知道了。因为搞不好这是一个，无论按哪个按钮都能开锁的恶作剧呢？"</p>
+                
+                <p>"春人，门开了吗？"</p>
+                <p>凉介问扶着门把手的春人。</p>
+                
+                <p>"啊这个啊，门把手可以转动，锁好像已经打开了。"</p>
+                <p>春人肯定地说。</p>
+                
+                <p>"那我们前往下一个房间吧。"</p>
+            </div>
+            
+            <div class="navigation">
+                <a href="room2.html" class="back-link">观察进入了第二个房间的三人</a>
+                <a href="catalog.html" class="back-link">返回目录</a>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // 添加页面加载动画
+        document.addEventListener('DOMContentLoaded', function() {
+            const container = document.querySelector('.story-container');
+            container.style.opacity = '0';
+            container.style.transform = 'translateY(20px)';
+            container.style.transition = 'all 0.8s ease';
+            
+            setTimeout(() => {
+                container.style.opacity = '1';
+                container.style.transform = 'translateY(0)';
+            }, 100);
+        });
+    </script>
+</body>
+</html>

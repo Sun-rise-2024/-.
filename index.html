@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>世界上最近的地方</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            min-height: 100vh;
+            background-color: #fafafa;
+            font-family: Arial, sans-serif;
+        }
+        
+        .main-title {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            font-size: 2.5rem;
+            font-weight: normal;
+            color: #333;
+            text-decoration: none;
+            transition: opacity 0.3s ease;
+        }
+        
+        .main-title:hover {
+            opacity: 0.7;
+        }
+        
+        .catalog-link {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            font-size: 1rem;
+            color: #666;
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+        
+        .catalog-link:hover {
+            color: #333;
+        }
+    </style>
+</head>
+<body>
+    <a href="story.html" class="main-title">观察三人的苏醒</a>
+    <a href="catalog.html" class="catalog-link">目录</a>
+</body>
+</html>
